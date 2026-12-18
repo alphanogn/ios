@@ -5,9 +5,17 @@
 [hidden] {
   display: none !important;
 }
+html,
 body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--browser-edge, #080e25);
+}
+body {
+  position: absolute;
+  inset: 0;
   margin: 0;
-  background: #121529;
+  background-color: var(--browser-edge, #080e25);
   color: white;
   font:
     16px/1.4 -apple-system,
@@ -94,7 +102,7 @@ main {
 }
 .display {
   isolation: isolate;
-  background: #0c1022;
+  background-color: var(--browser-edge, #080e25);
   user-select: none;
 }
 header {
@@ -136,6 +144,9 @@ header {
   background: radial-gradient(ellipse at 36% 20%, #19203c, #070916 36%, #0f1425 62%, #030208);
 }
 #home {
+  touch-action: pinch-zoom;
+  overscroll-behavior: none;
+  overflow: clip;
   background: url(assets/dusk.jpg) center/cover;
   transition:
     transform 0.34s,
@@ -329,16 +340,17 @@ header {
   font-weight: 500;
   backdrop-filter: blur(9px);
 }
+#lock,
+#bar {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
 #bar {
   z-index: 10;
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 168px;
-  height: 40px;
-  border-radius: 22px;
-  touch-action: manipulation;
+  inset: auto 0 0;
+  width: 100%;
+  height: var(--bar-height, 44px);
 }
 #bar::before {
   content: '';
@@ -346,7 +358,7 @@ header {
   height: 5px;
   border-radius: 5px;
   position: absolute;
-  bottom: 8px;
+  bottom: max(8px, var(--safe-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   background: currentColor;
@@ -362,12 +374,18 @@ header {
   width: 120px;
 }
 #sheet {
-  background: #f5f5fa;
+  --edge: #f5f5fa;
+  background: var(--edge);
   color: #17171a;
+}
+#inside {
+  position: absolute;
+  inset: calc(var(--nav-top, 59px) + 34px) 0 var(--bar-height, 44px);
+  padding: 10px 23px 16px;
+  mask-image: linear-gradient(transparent, black 10px, black calc(100% - 16px), transparent);
   overflow-y: auto;
+  overscroll-behavior: none;
   scrollbar-width: none;
-  overscroll-behavior: contain;
-  padding: 101px 23px 73px;
 }
 #sheet:focus {
   outline: none;
@@ -382,6 +400,7 @@ header {
   align-items: center;
   position: absolute;
   top: 59px;
+  z-index: 1;
   left: 11px;
   color: #0867d2;
   padding: 7px;
@@ -475,15 +494,21 @@ header {
   background: #dadbe3;
 }
 #sheet.boopa {
-  background: linear-gradient(#fff6f6, #ffdbe7);
+  --edge: #ffecf2;
+  background: linear-gradient(var(--edge), #ffdae7 58%, var(--edge));
+}
+.boopaWidget {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  height: 212px;
 }
 .pair {
-  height: 212px;
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  border-radius: 32px;
   background-color: #ffd4e2;
   background-size: 100% 140%;
   background-position: center 83%;
@@ -512,28 +537,46 @@ header {
 .night .pair[data-scene='alpine'] {
   background-image: url(assets/alpine-dark.png);
 }
-.moods {
-  display: flex;
-  justify-content: center;
-  margin-top: 18px;
-  gap: 8px;
+.pair + .pair {
+  opacity: 0;
 }
-.moods button {
-  padding: 10px 14px;
-  background: #fff9;
-  color: #a30a4c;
-  border-radius: 22px;
-  font-weight: 570;
-}
-.moods button[aria-pressed='true'] {
-  background: #b11756;
-  color: white;
+@media (prefers-reduced-motion: no-preference) {
+  .pair:nth-child(2) {
+    animation: middleScene 18s ease-in-out infinite;
+  }
+  .pair:nth-child(3) {
+    animation: lastScene 18s ease-in-out infinite;
+  }
+  @keyframes middleScene {
+    0%,
+    27%,
+    72%,
+    100% {
+      opacity: 0;
+    }
+    33%,
+    68% {
+      opacity: 1;
+    }
+  }
+  @keyframes lastScene {
+    0%,
+    60%,
+    100% {
+      opacity: 0;
+    }
+    66%,
+    94% {
+      opacity: 1;
+    }
+  }
 }
 #sheet.supur {
-  background: linear-gradient(#f6f5ed, #e8eaf6);
+  --edge: #f2f2ee;
+  background: linear-gradient(var(--edge), #e8eaf6 58%, var(--edge));
 }
 #sheet.notes {
-  background: #fffcf4;
+  --edge: #fffcf4;
 }
 #sheet.notes #back {
   color: #916101;
@@ -646,26 +689,10 @@ textarea {
   pointer-events: none;
 }
 #sheet.numbers {
-  background: #edf4ee;
+  --edge: #edf4ee;
 }
 #sheet.numbers #back {
   color: #107845;
-}
-#sheet.notes {
-  padding: 0 22px 75px;
-  scroll-padding-top: 117px;
-}
-#sheet.notes #back {
-  position: sticky;
-  top: 0;
-  left: auto;
-  margin: 0 -22px;
-  display: flex;
-  padding: 64px 17px 10px;
-  width: calc(100% + 44px);
-  background: #fffcf4fa;
-  z-index: 2;
-  backdrop-filter: blur(15px);
 }
 #sheet.notes h1 {
   margin-bottom: 0;
@@ -854,7 +881,7 @@ body.night:before {
   background: linear-gradient(145deg, #343548bb, #191d2ecc);
 }
 .night #sheet {
-  background: #0d0d10;
+  --edge: #0d0d10;
   color: #fafafd;
 }
 .night .open header,
@@ -862,24 +889,25 @@ body.night:before {
   color: white;
 }
 .night #sheet.notes {
-  background: #171611;
+  --edge: #171611;
 }
 .night #sheet.notes #back {
-  background: #171611ed;
   color: #ffd76b;
 }
 .night #sheet.boopa {
-  background: linear-gradient(#25131d, #411a2b);
+  --edge: #27141f;
+  background: linear-gradient(var(--edge), #411a2b 58%, var(--edge));
 }
 .night #sheet.supur {
-  background: linear-gradient(#171921, #10131b);
+  --edge: #13161e;
+  background: linear-gradient(var(--edge), #1c1e28 58%, var(--edge));
 }
 .night #numbersApp .icon {
   filter: url(#numbersNight);
   box-shadow: 0 0 0 1px #ffffff33;
 }
 .night #sheet.numbers {
-  background: #000;
+  --edge: #000;
   color: #fff;
 }
 
@@ -921,14 +949,6 @@ body.night:before {
 }
 .night .status {
   color: #ff91be;
-}
-.night .moods button {
-  color: #ffceea;
-  background: #703d59;
-}
-.night .moods button[aria-pressed='true'] {
-  color: #76113f;
-  background: #ffbed7;
 }
 .night .primary {
   background: #2465d4;
@@ -975,13 +995,39 @@ body.night:before {
 
 #sheet.boopa #inside .hero {
   padding-top: 12px;
-  padding-bottom: 4px;
+  padding-bottom: 16px;
+}
+
+@media (max-height: 740px) {
+  .screen-only #sheet.boopa #inside .hero {
+    padding-top: 0;
+  }
+  .screen-only #inside img.logo {
+    width: 76px;
+    border-radius: 18px;
+  }
+  .screen-only #inside .hero p {
+    margin-bottom: 12px;
+  }
+  .screen-only .craft {
+    margin-top: 16px;
+  }
+  .screen-only .craft:before {
+    margin-bottom: 10px;
+  }
+  .screen-only .barValues {
+    height: 118px;
+  }
+  .screen-only .counts > div {
+    padding-block: 10px;
+  }
 }
 
 .screen-only main {
   --safe-top: calc(env(safe-area-inset-top) / var(--scale));
   --safe-bottom: calc(env(safe-area-inset-bottom) / var(--scale));
   --nav-top: max(12px, var(--safe-top));
+  --bar-height: calc(44px + max(0px, var(--safe-bottom) - 8px));
   top: 0;
   left: 0;
   width: calc(100vw / var(--scale));
@@ -1001,15 +1047,13 @@ body.screen-only:after {
 .screen-only #sheet {
   border-radius: 0;
 }
-.screen-only #home {
-  overflow-y: auto;
-  scrollbar-width: none;
-}
 .screen-only .layout {
   --first-row: max(20px, var(--safe-top), min(62px, 100% - 670px - var(--safe-bottom)));
   position: relative;
   height: 100%;
-  min-height: calc(660px + var(--safe-top) + var(--safe-bottom));
+  min-height: calc(670px + var(--safe-top) + var(--safe-bottom));
+  transform-origin: top center;
+  transform: scale(var(--layout-scale, 1));
 }
 .screen-only .widgets {
   top: var(--first-row);
@@ -1026,22 +1070,8 @@ body.screen-only:after {
 .screen-only #searchbutton {
   bottom: calc(112px + max(23px, var(--safe-bottom)));
 }
-.screen-only #bar {
-  bottom: max(0px, var(--safe-bottom) - 8px);
-}
-.screen-only #sheet {
-  padding-top: calc(var(--nav-top) + 44px);
-  padding-bottom: calc(68px + var(--safe-bottom));
-}
 .screen-only #back {
   top: var(--nav-top);
-}
-.screen-only #sheet.notes {
-  padding-top: 0;
-}
-.screen-only #sheet.notes #back {
-  top: 0;
-  padding-top: calc(var(--nav-top) + 7px);
 }
 .landscape .layout {
   width: 756px;
@@ -1083,10 +1113,6 @@ body.screen-only:after {
 .landscape #back {
   left: 62px;
 }
-.landscape #sheet.notes #back {
-  padding-left: 69px;
-}
-
 .locked #time,
 .locked #bar,
 .locked .layout {
@@ -1128,12 +1154,10 @@ body.screen-only:after {
 .landscape #lock {
   padding-top: 26px;
 }
-.screen-only {
-  background: #080e25;
-}
+
 .screen-only #home:after {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: -1;

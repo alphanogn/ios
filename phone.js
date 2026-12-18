@@ -1,5 +1,4 @@
-const $ = (s) => document.querySelector(s),
-  all = (s) => [...document.querySelectorAll(s)];
+const $ = (s) => document.querySelector(s);
 const store = 'https://apps.apple.com/app/id6809591959',
   email = 'alphanogun@gmail.com';
 
@@ -18,6 +17,15 @@ function fit() {
 }
 fit();
 addEventListener('resize', fit);
+const layout = $('.layout');
+const fitHome = () => {
+  const scale = Math.min(1, $('#home').clientHeight / layout.offsetHeight);
+  layout.style.setProperty('--layout-scale', scale);
+};
+const layoutObserver = new ResizeObserver(fitHome);
+layoutObserver.observe($('#home'));
+layoutObserver.observe(layout);
+fitHome();
 const dial = $('#dial');
 let marks = '';
 for (let i = 0; i < 60; i++)
@@ -76,11 +84,19 @@ const hero = (app, title, description) => `<div class="hero">
  <p>${description}</p>`;
 const group = (html) => '<div class="group">' + html + '</div>';
 const link = (app, label) => '<button data-app="' + app + '">' + label + '</button>';
-const moods = [
-  { label: 'Happy', scene: 'blossom', left: 'me-mood-sideEye', right: 'pa-mood-happy' },
-  { label: 'Tea', scene: 'aegean', left: 'me-tea', right: 'pa-tea' },
-  { label: 'Music', scene: 'alpine', left: 'me-music', right: 'pa-music' },
-];
+const scenes = [
+  ['blossom', 'me-mood-sideEye', 'pa-mood-happy'],
+  ['aegean', 'me-tea', 'pa-tea'],
+  ['alpine', 'me-music', 'pa-music'],
+]
+  .map(
+    ([scene, left, right]) => `
+  <div class="pair" data-scene="${scene}">
+    <img src="assets/${left}.png" alt="">
+    <img src="assets/${right}.png" alt="">
+  </div>`,
+  )
+  .join('');
 const pages = {
   get supur() {
     return (
@@ -95,16 +111,11 @@ const pages = {
     );
   },
   get boopa() {
-    const choices = moods
-      .map(({ label }, index) => `<button data-mood="${index}">${label}</button>`)
-      .join('');
     return `
   ${hero('boopa', 'Boopa', 'Share little moments and stay close with your partner.')}
     <div class="status">Coming soon</div>
   </div>
-  <div class="pair" role="img"></div>
-  <div class="moods" role="group" aria-label="Widget mood">${choices}</div>
-  <p class="fine">Pick a mood to preview the couple widget.</p>
+  <div class="boopaWidget" role="img" aria-label="Two Boopas sharing a sunset, tea and music">${scenes}</div>
   <div class="craft">Boopas are drawn and animated in <strong>SwiftUI</strong>.</div>`;
   },
   projects:
@@ -145,33 +156,10 @@ const sheet = $('#sheet'),
 let active = '',
   origin = 'center',
   last = null,
-  selectedMood = 0,
   subject = '',
   body = '';
-function showMood(index) {
-  selectedMood = Number(index);
-  const { label, scene, left, right } = moods[selectedMood];
-  const pair = $('.pair');
-  pair.dataset.scene = scene;
-  pair.setAttribute('aria-label', `Two Boopas · ${label}`);
-  const figures = [left, right].map((name) => {
-    const figure = new Image();
-    figure.alt = '';
-    figure.src = `assets/${name}.png`;
-    return figure;
-  });
-  pair.replaceChildren(...figures);
-  all('[data-mood]').forEach((control, i) =>
-    control.setAttribute('aria-pressed', String(i === selectedMood)),
-  );
-  if (!reduce.matches)
-    figures.forEach((figure) =>
-      figure.animate([{ transform: 'translateY(7px)', opacity: 0.5 }, {}], { duration: 180 }),
-    );
-}
 function setup(id) {
   if (id === 'numbers') bindStats(inside);
-  if (id === 'boopa') showMood(selectedMood);
   if (id === 'mail') {
     const to = $('#compose');
     function change() {
@@ -239,7 +227,8 @@ function render(id) {
     sheet.inert = false;
     sheet.className = id;
     sheet.style.transformOrigin = origin;
-    sheet.scrollTop = 0;
+    inside.scrollTop = 0;
+    updateBrowserEdge();
     inside.innerHTML = pages[id];
     sheet.focus({ preventScroll: true });
     setup(id);
@@ -250,6 +239,7 @@ function render(id) {
       });
   } else {
     sheet.inert = true;
+    updateBrowserEdge();
     const close = () => {
       if (token !== revision || active) return;
       sheet.hidden = true;
@@ -296,10 +286,8 @@ document.addEventListener('click', (e) => {
     }
     route(app.dataset.app);
   }
-  const moodBtn = e.target.closest('[data-mood]');
-  if (moodBtn) showMood(moodBtn.dataset.mood);
 });
-$('#bar').addEventListener('click', goHome);
+
 $('#back').onclick = goHome;
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') goHome();
@@ -315,7 +303,43 @@ function unlock(animate) {
     setTimeout(() => document.body.classList.remove('unlocking'), 680);
   }
 }
-lock.onclick = () => unlock(true);
+function bindSwipeUp(button, action) {
+  let start;
+  let moved = false;
+  button.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    moved = false;
+    start = event;
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointermove', (event) => {
+    if (start?.pointerId !== event.pointerId) return;
+    const rise = start.clientY - event.clientY;
+    moved ||= Math.hypot(event.clientX - start.clientX, rise) > 10;
+    if (moved && !reduce.matches) {
+      button.style.translate = '0 ' + -Math.min(26, Math.max(0, rise) * 0.25) + 'px';
+    }
+  });
+  function reset() {
+    start = null;
+    button.style.removeProperty('translate');
+  }
+  button.addEventListener('pointerup', (event) => {
+    if (start?.pointerId !== event.pointerId) return;
+    const rise = start.clientY - event.clientY;
+    const sideways = Math.abs(event.clientX - start.clientX);
+    const threshold = event.timeStamp - start.timeStamp < 300 ? 30 : 48;
+    moved ||= Math.hypot(sideways, rise) > 10;
+    reset();
+    if (rise >= threshold && rise > sideways * 1.2) action();
+  });
+  button.addEventListener('lostpointercapture', reset);
+  button.addEventListener('click', (event) => {
+    if (!moved || event.detail === 0) action();
+  });
+}
+bindSwipeUp(lock, () => unlock(true));
+bindSwipeUp($('#bar'), goHome);
 function readRoute() {
   const id = location.hash.slice(1);
   if (Object.hasOwn(pages, id)) unlock(false);

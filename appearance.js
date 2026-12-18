@@ -3,6 +3,14 @@ function appIconPath(app) {
   if (app === 'boopa') return dark ? boopaIcons.dark : boopaIcons.light;
   return 'assets/' + app + (dark ? '-dark' : '') + '.png';
 }
+function updateBrowserEdge() {
+  const sheet = document.querySelector('.display.open #sheet');
+  const color = sheet ? getComputedStyle(sheet).getPropertyValue('--edge').trim() : '#080e25';
+  document.documentElement.style.setProperty('--browser-edge', color);
+  document.documentElement.style.backgroundColor = color;
+  document.body.style.backgroundColor = color;
+  document.querySelector('meta[name="theme-color"]').content = color;
+}
 function setAppearance(night) {
   document.body.classList.toggle('night', night);
   for (const app of ['supur', 'boopa']) {
@@ -12,6 +20,7 @@ function setAppearance(night) {
     const logo = document.querySelector('#sheet.' + app + ' .hero img.logo');
     if (logo) logo.src = path;
   }
+  updateBrowserEdge();
   const toggle = document.querySelector('#appearance');
   toggle.setAttribute('aria-checked', String(night));
   document.querySelector('#modeLabel').textContent = night ? 'On' : 'Off';
