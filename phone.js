@@ -273,7 +273,7 @@ function goHome() {
 }
 function openApp(app) {
   if (!active) {
-    last = app;
+    last = app.matches(':focus-visible') ? app : null;
     const rect = (app.querySelector('.icon') || app).getBoundingClientRect();
     const base = home.getBoundingClientRect();
     const x = (rect.left + rect.width / 2 - base.left) / base.width;
