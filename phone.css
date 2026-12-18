@@ -292,12 +292,17 @@ header {
     #f4f4f4 86%
   );
 }
+.layout {
+  --dock-bottom: 25px;
+  --dock-inset: 16px;
+  --dock-icon: 65px;
+}
 #dock {
-  left: 16px;
-  right: 16px;
+  left: var(--dock-inset);
+  right: var(--dock-inset);
   top: auto;
-  bottom: 25px;
-  padding: 15px 37px;
+  bottom: var(--dock-bottom);
+  padding: 15px var(--dock-inset);
   border-radius: 41px;
   background: linear-gradient(130deg, #eee9ff3b, #d8dbff27);
   box-shadow:
@@ -306,8 +311,8 @@ header {
   backdrop-filter: blur(18px);
 }
 #dock .icon {
-  width: 65px;
-  height: 65px;
+  width: var(--dock-icon);
+  height: var(--dock-icon);
 }
 .mail {
   background: linear-gradient(#1762f9, #1cbffd);
@@ -324,7 +329,9 @@ header {
 }
 #searchbutton {
   position: absolute;
-  bottom: 139px;
+  bottom: calc(var(--dock-bottom) + 114px);
+  width: max-content;
+  margin-inline: auto;
   left: 0;
   right: 0;
   text-align: center;
@@ -657,17 +664,14 @@ textarea {
     transition: none !important;
   }
 }
-#dock {
-  padding-inline: 16px;
-}
 .x {
   background: linear-gradient(150deg, #24252a, #010102);
 }
 #quit {
   position: absolute;
-  top: 402px;
-  right: 21px;
-  width: 70px;
+  bottom: calc(var(--dock-bottom) + 118px);
+  right: calc(2 * var(--dock-inset));
+  width: var(--dock-icon);
   display: grid;
   justify-items: center;
   gap: 5px;
@@ -731,18 +735,6 @@ textarea {
 .folder img {
   height: 22px;
 }
-#numbersApp {
-  position: absolute;
-  top: 402px;
-  right: 114px;
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 550;
-  width: 70px;
-  text-shadow: 0 1px 5px #19072a;
-}
 @keyframes arrive {
   0% {
     opacity: 0;
@@ -775,17 +767,15 @@ textarea {
   }
   .unlocking .widgets,
   .unlocking .apps,
-  .unlocking #numbersApp,
   .unlocking #quit,
   .unlocking #dock,
   .unlocking #searchbutton {
     animation: iconsIn 0.42s cubic-bezier(0.17, 0.85, 0.24, 1) 0.18s backwards;
   }
-  .unlocking .apps,
-  .unlocking #numbersApp,
-  .unlocking #quit {
+  .unlocking .apps {
     animation-delay: 0.25s;
   }
+  .unlocking #quit,
   .unlocking #dock,
   .unlocking #searchbutton {
     animation-delay: 0.31s;
@@ -1085,6 +1075,7 @@ body.screen-only:after {
   border-radius: 0;
 }
 .screen-only .layout {
+  --dock-bottom: max(23px, var(--safe-bottom));
   --first-row: max(20px, var(--safe-top), min(62px, 100% - 670px - var(--safe-bottom)));
   position: relative;
   height: 100%;
@@ -1098,19 +1089,14 @@ body.screen-only:after {
 .screen-only .apps {
   top: calc(var(--first-row) + 205px);
 }
-.screen-only :is(#appearance, #quit, #numbersApp) {
+.screen-only #appearance {
   top: calc(var(--first-row) + 310px);
-}
-.screen-only #dock {
-  bottom: max(23px, var(--safe-bottom));
-}
-.screen-only #searchbutton {
-  bottom: calc(112px + max(23px, var(--safe-bottom)));
 }
 .screen-only #back {
   top: var(--nav-top);
 }
 .landscape .layout {
+  --dock-bottom: 0px;
   width: 756px;
   height: 316px;
   min-height: 0;
@@ -1122,8 +1108,7 @@ body.screen-only:after {
   width: 340px;
 }
 .landscape #dock {
-  bottom: 0;
-  right: auto;
+  left: auto;
   width: 358px;
 }
 .landscape .apps {
@@ -1131,16 +1116,19 @@ body.screen-only:after {
   left: auto;
   width: 348px;
 }
-.landscape :is(#appearance, #quit, #numbersApp) {
-  top: 111px;
-}
 .landscape #appearance {
-  left: 391px;
+  top: auto;
+  bottom: 0;
+  transform-origin: bottom left;
+  transform: scale(0.76);
+}
+.landscape #appearance:active {
+  transform: scale(0.71);
 }
 .landscape #searchbutton {
-  bottom: 23px;
-  left: auto;
-  right: 21px;
+  bottom: 44px;
+  left: 202px;
+  right: auto;
   width: 160px;
 }
 .landscape #inside {
