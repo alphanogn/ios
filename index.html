@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#10142a" />
+    <title>Alphan’s iPhone</title>
+    <link rel="icon" href="assets/supur.png" />
+    <link rel="stylesheet" href="phone.css?v=9" />
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  <body>
+    <main aria-label="Alphan’s iPhone">
+      <div class="bezel"></div>
+      <div class="display">
+        <header>
+          <time id="time"></time><span class="island"></span
+          ><svg width="76" height="16" viewBox="0 0 76 16" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="10" width="3.2" height="5" rx="1" />
+            <rect x="5.4" y="7" width="3.2" height="8" rx="1" />
+            <rect x="9.8" y="4" width="3.2" height="11" rx="1" />
+            <rect x="14.2" y="1" width="3.2" height="14" rx="1" />
+            <path
+              d="M23 5q9-8 18 0l-2 2q-7-6-14 0zm3.4 3.4q5.6-5 11.2 0l-2 2q-3.6-3-7.2 0zm3.2 3.2q2.4-2.1 4.8 0L32 14.5Z"
+            />
+            <rect
+              x="47"
+              y="2.3"
+              width="24"
+              height="12"
+              rx="3.6"
+              stroke="currentColor"
+              fill="none"
+              opacity=".65"
+            />
+            <rect x="48.8" y="4" width="20.4" height="8.6" rx="2.1" />
+            <path d="M73 6q4 2.4 0 5z" />
+          </svg>
+        </header>
+        <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+          <defs>
+            <filter id="numbersNight" color-interpolation-filters="sRGB">
+              <feComponentTransfer>
+                <feFuncR type="linear" slope="1" intercept="0" />
+                <feFuncG type="table" tableValues="0 0 .012 .036 .085 .72 .89 .96 1" />
+                <feFuncB type="linear" slope="0.8" intercept="0" />
+              </feComponentTransfer>
+            </filter>
+          </defs>
+        </svg>
+        <div id="home">
+          <div class="layout">
+            <div class="widgets">
+              <button data-app="about" class="profile">
+                <img src="assets/avatar.jpeg" alt="" /><b>Alphan Ogün</b><span>iOS Developer</span
+                ><small>About me</small>
+              </button>
+              <button id="clock" aria-label="Show today's date in Izmir">
+                <svg viewBox="-80 -80 160 160" id="dial" aria-hidden="true"></svg
+                ><strong id="calendar" hidden></strong><small id="clocklabel">İzmir</small>
+              </button>
+            </div>
+            <div class="apps">
+              <button data-app="supur">
+                <img class="icon" src="assets/supur.png" alt="" />Supur
+              </button>
+              <button data-app="boopa" aria-label="Boopa, loading, coming soon">
+                <span class="icon pending"
+                  ><img src="assets/boopa.png" alt="" /><svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle
+                      cx="32"
+                      cy="32"
+                      r="20"
+                      fill="#10102529"
+                      stroke="white"
+                      stroke-width="2"
+                    />
+                    <circle
+                      cx="32"
+                      cy="32"
+                      r="16"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="4"
+                      stroke-dasharray="69 101"
+                      transform="rotate(-90 32 32)"
+                    />
+                    <rect x="26" y="26" width="12" height="12" rx="2" fill="white" /></svg></span
+                >Loading…
+              </button>
+              <button data-app="projects"><span class="icon folder"></span>Projects</button>
+              <button data-app="notes"><span class="icon notes"></span>Notes</button>
+            </div>
+            <button id="numbersApp" data-app="numbers" aria-label="Numbers, GitHub statistics">
+              <img class="icon" src="assets/numbers.png" alt="" />Numbers
+            </button>
+            <button id="appearance" role="switch" aria-checked="false" aria-label="Dark Mode">
+              <span class="modeControls" aria-hidden="true"
+                ><svg
+                  id="appearSymbol"
+                  width="41"
+                  height="41"
+                  viewBox="0 0 40 40"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r="17.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3.2"
+                  />
+                  <path fill="currentColor" d="M20 2a18 18 0 0 0 0 36Z" /></svg
+                ><span class="toggleTrack"></span></span
+              ><span class="modeTitle">Dark Mode</span><span id="modeLabel">Off</span>
+            </button>
+            <a id="quit" aria-label="Quit to GitHub" href="https://github.com/alphanogn"
+              ><span class="icon quit"
+                ><svg
+                  width="43"
+                  height="43"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M26 8H12q-5 0-5 5v22q0 5 5 5h14M20 24h21m-8-8 8 8-8 8" /></svg></span
+              >Quit</a
+            >
+            <div id="searchbutton">
+              <button data-app="search">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <circle cx="6.7" cy="6.7" r="5" />
+                  <path d="m10.5 10.5 4 4" />
+                </svg>
+                Search
+              </button>
+            </div>
+            <div id="dock">
+              <button data-app="mail" aria-label="Mail">
+                <span class="icon mail"
+                  ><svg width="50" height="40" viewBox="0 0 50 40" fill="white">
+                    <path
+                      d="M4 4Q2 4 2 6L22 23Q25 25 28 23L48 6Q48 4 45 4Z M2 9v23L16 21Z M48 9v23L34 21Z M3 35Q4 36 6 36h38Q46 36 47 35L32 22.5L29 25Q25 28 21 25L18 22.5Z"
+                    /></svg
+                ></span>
+              </button>
+              <a
+                aria-label="GitHub"
+                href="https://github.com/alphanogn"
+                target="_blank"
+                rel="noopener"
+                ><span class="icon github"
+                  ><svg width="48" height="48" viewBox="0 0 16 16" fill="white">
+                    <path
+                      d="M8 .6a7.5 7.5 0 00-2.37 14.62c.37.07.51-.16.51-.36v-1.4c-2.08.45-2.52-.88-2.52-.88-.34-.86-.83-1.09-.83-1.09-.68-.46.05-.46.05-.46.75.05 1.15.77 1.15.77.67 1.14 1.75.81 2.18.62.07-.48.26-.81.48-1-1.66-.19-3.41-.84-3.41-3.71 0-.82.29-1.49.77-2.02-.07-.19-.33-.96.08-1.99 0 0 .63-.2 2.06.77A7.2 7.2 0 018 4.22c.64 0 1.28.09 1.88.25 1.43-.97 2.06-.77 2.06-.77.41 1.03.15 1.8.08 1.99.48.53.77 1.2.77 2.02 0 2.88-1.75 3.52-3.42 3.71.27.23.51.69.51 1.39v2.05c0 .2.13.43.51.36A7.5 7.5 0 008 .6Z"
+                    /></svg></span
+              ></a>
+              <a
+                aria-label="X @lochmidth"
+                href="https://x.com/lochmidth"
+                target="_blank"
+                rel="noopener"
+                ><span class="icon x"
+                  ><svg width="39" height="39" fill="white" viewBox="0 0 24 24">
+                    <path
+                      d="M18.9 2H22l-7.1 8.1L23.25 22h-6.54l-5.12-7.21L5.23 22H2.08l8.05-9.19L2.05 2h6.71l4.64 6.47zM17.8 20h1.83L7.76 3.9H5.8z"
+                    /></svg></span
+              ></a>
+              <a
+                aria-label="LinkedIn"
+                href="https://www.linkedin.com/in/alphanogun/"
+                target="_blank"
+                rel="noopener"
+                ><span class="icon linkedin">in</span></a
+              >
+            </div>
+          </div>
+        </div>
+        <section id="sheet" hidden aria-label="App" tabindex="-1">
+          <button id="back" aria-label="Back to Home">
+            <svg viewBox="0 0 20 20" width="20" height="20">
+              <path
+                d="m13 3-7 7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >Home
+          </button>
+          <div id="inside"></div>
+        </section>
+        <button id="bar" disabled aria-label="Home Screen"></button>
+      </div>
+    </main>
+    <script src="project-icons.js"></script>
+    <script src="portfolio.js?v=8"></script>
+    <script src="appearance.js?v=6"></script>
+    <script src="phone.js?v=9"></script>
+  </body>
+</html>

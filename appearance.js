@@ -1,0 +1,33 @@
+function appIconPath(app) {
+  const dark = document.body.classList.contains('night');
+  return 'assets/' + app + (dark ? '-dark' : '') + '.png';
+}
+function setAppearance(night) {
+  document.body.classList.toggle('night', night);
+  for (const app of ['supur', 'boopa']) {
+    const path = appIconPath(app);
+    document.querySelector('[data-app="' + app + '"] img').src = path;
+    const logo = document.querySelector('#sheet.' + app + ' .hero img.logo');
+    if (logo) logo.src = path;
+  }
+  const toggle = document.querySelector('#appearance');
+  toggle.setAttribute('aria-checked', String(night));
+  document.querySelector('#modeLabel').textContent = night ? 'On' : 'Off';
+}
+function readTheme() {
+  let pref;
+  try {
+    pref = localStorage.getItem('alphan-theme');
+  } catch {}
+  setAppearance(pref ? pref === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+}
+document.querySelector('#appearance').onclick = () => {
+  const next = !document.body.classList.contains('night');
+  setAppearance(next);
+  try {
+    localStorage.setItem('alphan-theme', next ? 'dark' : 'light');
+  } catch {}
+};
+readTheme();
+addEventListener('pageshow', readTheme);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
