@@ -432,6 +432,29 @@ header {
 #inside .hero p {
   max-width: 316px;
   margin: 0 auto 22px;
+  text-wrap: balance;
+}
+.gallery,
+.moments {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gallery {
+  color: #165ac4;
+}
+.gallery img {
+  vertical-align: -4px;
+  margin-right: 4px;
+  border-radius: 5px;
+}
+.moments {
+  color: #ab174f;
+}
+.night .gallery {
+  color: #83bcff;
+}
+.night .moments {
+  color: #ff96bc;
 }
 .primary {
   display: flex;
@@ -663,13 +686,14 @@ textarea {
 .pending img {
   width: 64px;
   height: 64px;
-  opacity: 0.84;
+  filter: brightness(0.64);
 }
 .pending svg {
   position: absolute;
-  width: 42px;
-  height: 42px;
-  inset: auto -5px -5px auto;
+  width: 54px;
+  height: 54px;
+  inset: 0;
+  margin: auto;
   filter: drop-shadow(0 1px 2px #180c2d40);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -999,6 +1023,19 @@ body.night:before {
 }
 
 @media (max-height: 740px) {
+  .screen-only #sheet.supur #inside .hero {
+    padding: 0;
+  }
+  .screen-only #sheet.supur #inside h1 {
+    margin-block: 8px;
+  }
+  .screen-only #inside .features div {
+    padding-block: 9px;
+    font-size: 15px;
+  }
+  .screen-only #inside .fine {
+    margin: 9px 0 0;
+  }
   .screen-only #sheet.boopa #inside .hero {
     padding-top: 0;
   }

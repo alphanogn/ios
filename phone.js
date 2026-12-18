@@ -103,7 +103,7 @@ const pages = {
       hero(
         'supur',
         'Supur',
-        'Swipe through your camera roll and decide what stays. Everything happens on your device.',
+        'Swipe through your <strong class="gallery"><img src="assets/photos.png" width="20" height="20" alt="">gallery</strong> and decide what stays. Everything happens on your device.',
       ) +
       '<a class="primary" target="_blank" rel="noopener" href="' +
       store +
@@ -112,7 +112,7 @@ const pages = {
   },
   get boopa() {
     return `
-  ${hero('boopa', 'Boopa', 'Share little moments and stay close with your partner.')}
+  ${hero('boopa', 'Boopa', 'Share <strong class="moments">little moments</strong> and stay close with your partner.')}
     <div class="status">Coming soon</div>
   </div>
   <div class="boopaWidget" role="img" aria-label="Two Boopas sharing a sunset, tea and music">${scenes}</div>
