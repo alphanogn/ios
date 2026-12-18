@@ -1,12 +1,14 @@
 function appIconPath(app) {
   const dark = document.body.classList.contains('night');
+  if (app === 'boopa') return dark ? boopaIcons.dark : boopaIcons.light;
   return 'assets/' + app + (dark ? '-dark' : '') + '.png';
 }
 function setAppearance(night) {
   document.body.classList.toggle('night', night);
   for (const app of ['supur', 'boopa']) {
     const path = appIconPath(app);
-    document.querySelector('[data-app="' + app + '"] img').src = path;
+    const icon = document.querySelector('[data-app="' + app + '"] img');
+    if (icon.getAttribute('src') !== path) icon.src = path;
     const logo = document.querySelector('#sheet.' + app + ' .hero img.logo');
     if (logo) logo.src = path;
   }

@@ -47,6 +47,7 @@ function tick() {
   let d = new Date(),
     z = { timeZone: 'Europe/Istanbul' };
   $('#time').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  $('#lockTime').textContent = $('#time').textContent;
   let [h, m, s] = d.toLocaleTimeString('en-GB', z).split(':').map(Number);
   for (let [id, a] of [
     ['hours', h * 30 + m / 2],
@@ -303,15 +304,29 @@ $('#back').onclick = goHome;
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') goHome();
 });
+const lock = $('#lock');
+function unlock(animate) {
+  if (lock.hidden) return;
+  lock.hidden = true;
+  $('.display').classList.remove('locked');
+  home.inert = false;
+  if (animate && !reduce.matches) {
+    document.body.classList.add('unlocking');
+    setTimeout(() => document.body.classList.remove('unlocking'), 680);
+  }
+}
+lock.onclick = () => unlock(true);
 function readRoute() {
-  render(location.hash.slice(1));
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(pages, id)) unlock(false);
+  render(id);
 }
 addEventListener('popstate', readRoute);
 addEventListener('hashchange', readRoute);
 addEventListener('pageshow', readRoute);
 readRoute();
 
-if (!location.hash && !reduce.matches) {
+if (!lock.hidden && !reduce.matches) {
   document.body.classList.add('start');
   setTimeout(() => document.body.classList.remove('start'), 850);
 }

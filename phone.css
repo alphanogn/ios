@@ -618,12 +618,15 @@ textarea {
   background: #18101b;
 }
 .pending img {
-  width: 100%;
-  opacity: 0.52;
+  width: 64px;
+  height: 64px;
+  opacity: 0.84;
 }
 .pending svg {
   position: absolute;
-  inset: 0;
+  width: 42px;
+  height: 42px;
+  inset: auto -5px -5px auto;
   filter: drop-shadow(0 1px 2px #180c2d40);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -719,21 +722,21 @@ textarea {
   body.start:not(.screen-only) main {
     animation: arrive 0.6s cubic-bezier(0.18, 0.88, 0.26, 1) both;
   }
-  .start .widgets,
-  .start .apps,
-  .start #numbersApp,
-  .start #quit,
-  .start #dock,
-  .start #searchbutton {
+  .unlocking .widgets,
+  .unlocking .apps,
+  .unlocking #numbersApp,
+  .unlocking #quit,
+  .unlocking #dock,
+  .unlocking #searchbutton {
     animation: iconsIn 0.42s cubic-bezier(0.17, 0.85, 0.24, 1) 0.18s backwards;
   }
-  .start .apps,
-  .start #numbersApp,
-  .start #quit {
+  .unlocking .apps,
+  .unlocking #numbersApp,
+  .unlocking #quit {
     animation-delay: 0.25s;
   }
-  .start #dock,
-  .start #searchbutton {
+  .unlocking #dock,
+  .unlocking #searchbutton {
     animation-delay: 0.31s;
   }
 }
@@ -879,9 +882,7 @@ body.night:before {
   background: #000;
   color: #fff;
 }
-.night .pending img {
-  opacity: 0.74;
-}
+
 .night #inside .hero img.logo {
   box-shadow:
     0 0 0 1px #ffffff20,
@@ -937,7 +938,7 @@ body.night:before {
   color: #8ac1ff !important;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .start #appearance {
+  .unlocking #appearance {
     animation: iconsIn 0.42s cubic-bezier(0.17, 0.85, 0.24, 1) 0.25s backwards;
   }
 }
@@ -1084,4 +1085,70 @@ body.screen-only:after {
 }
 .landscape #sheet.notes #back {
   padding-left: 69px;
+}
+
+.locked #time,
+.locked #bar,
+.locked .layout {
+  visibility: hidden;
+}
+#lock {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: max(83px, var(--safe-top, 0px) + 22px);
+  text-shadow: 0 2px 12px #080c3175;
+  background: linear-gradient(transparent 64%, #06091c55);
+}
+#lock span {
+  margin-top: 14px;
+  font-size: 25px;
+  font-weight: 590;
+  letter-spacing: -0.65px;
+}
+#lockTime {
+  font-size: 115px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -5px;
+  padding-right: 5px;
+  transform: scaleY(1.08);
+  text-shadow: 0 5px 24px #150c4938;
+}
+.up {
+  position: absolute;
+  bottom: max(42px, var(--safe-bottom, 0px) + 22px);
+  filter: drop-shadow(0 2px 9px #08051b9c);
+}
+.landscape #lock {
+  padding-top: 26px;
+}
+.screen-only {
+  background: #080e25;
+}
+.screen-only #home:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(#080e25, transparent 10%, transparent 88%, #080e25);
+}
+.screen-only #lock {
+  background: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .up {
+    animation: nudge 2.4s ease-in-out infinite;
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateY(-7px);
+    }
+  }
 }

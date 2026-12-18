@@ -3,16 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#10142a" />
+    <meta name="theme-color" content="#080e25" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Alphan’s iPhone</title>
     <link rel="icon" href="assets/supur.png" />
-    <link rel="stylesheet" href="phone.css?v=9" />
+    <link rel="stylesheet" href="phone.css?v=10" />
     <link rel="stylesheet" href="portfolio.css" />
   </head>
   <body>
     <main aria-label="Alphan’s iPhone">
       <div class="bezel"></div>
-      <div class="display">
+      <div class="display locked">
         <header>
           <time id="time"></time><span class="island"></span
           ><svg width="76" height="16" viewBox="0 0 76 16" fill="currentColor" aria-hidden="true">
@@ -48,7 +50,37 @@
             </filter>
           </defs>
         </svg>
-        <div id="home">
+        <button id="lock" aria-label="Unlock Alphan’s iPhone">
+          <svg
+            class="padlock"
+            viewBox="0 0 32 40"
+            width="26"
+            height="32"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 19V12a9 9 0 0 1 18 0v7"
+              stroke="currentColor"
+              stroke-width="4"
+              fill="none"
+            />
+            <rect x="1" y="16" rx="6" width="30" height="23" />
+          </svg>
+          <span>Alphan’s iPhone</span>
+          <time id="lockTime"></time>
+          <svg class="up" width="56" height="26" viewBox="0 0 56 26" aria-hidden="true">
+            <path
+              d="M4 21 L28 7 L52 21"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="5"
+            />
+          </svg>
+        </button>
+        <div id="home" inert>
           <div class="layout">
             <div class="widgets">
               <button data-app="about" class="profile">
@@ -66,7 +98,10 @@
               </button>
               <button data-app="boopa" aria-label="Boopa, loading, coming soon">
                 <span class="icon pending"
-                  ><img src="assets/boopa.png" alt="" /><svg viewBox="0 0 64 64" aria-hidden="true">
+                  ><img width="64" height="64" decoding="sync" alt="" /><svg
+                    viewBox="0 0 64 64"
+                    aria-hidden="true"
+                  >
                     <circle
                       cx="32"
                       cy="32"
@@ -205,9 +240,9 @@
         <button id="bar" disabled aria-label="Home Screen"></button>
       </div>
     </main>
-    <script src="project-icons.js"></script>
+    <script src="project-icons.js?v=10"></script>
     <script src="portfolio.js?v=8"></script>
-    <script src="appearance.js?v=6"></script>
-    <script src="phone.js?v=9"></script>
+    <script src="appearance.js?v=10"></script>
+    <script src="phone.js?v=10"></script>
   </body>
 </html>
