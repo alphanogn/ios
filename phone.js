@@ -271,23 +271,42 @@ function route(id) {
 function goHome() {
   route('');
 }
-document.addEventListener('click', (e) => {
-  let app = e.target.closest('[data-app]');
-  if (app) {
-    if (!active) {
-      last = app;
-      let rect = (app.querySelector('.icon') || app).getBoundingClientRect(),
-        base = home.getBoundingClientRect();
-      origin =
-        ((rect.left + rect.width / 2 - base.left) / base.width) * 100 +
-        '% ' +
-        ((rect.top + rect.height / 2 - base.top) / base.height) * 100 +
-        '%';
-    }
-    route(app.dataset.app);
+function openApp(app) {
+  if (!active) {
+    last = app;
+    const rect = (app.querySelector('.icon') || app).getBoundingClientRect();
+    const base = home.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2 - base.left) / base.width;
+    const y = (rect.top + rect.height / 2 - base.top) / base.height;
+    origin = x * 100 + '% ' + y * 100 + '%';
   }
+  route(app.dataset.app);
+}
+let homeTouch;
+home.addEventListener(
+  'touchstart',
+  (event) => {
+    homeTouch = event.touches.length === 1 ? event.touches[0] : null;
+  },
+  { passive: true },
+);
+home.addEventListener(
+  'touchend',
+  (event) => {
+    const app = event.target.closest('[data-app]');
+    if (!app || !homeTouch || !event.cancelable) return;
+    const end = event.changedTouches[0];
+    const distance = Math.hypot(end.clientX - homeTouch.clientX, end.clientY - homeTouch.clientY);
+    homeTouch = null;
+    event.preventDefault();
+    if (distance < 10) openApp(app);
+  },
+  { passive: false },
+);
+document.addEventListener('click', (event) => {
+  const app = event.target.closest('[data-app]');
+  if (app) openApp(app);
 });
-
 $('#back').onclick = goHome;
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') goHome();
